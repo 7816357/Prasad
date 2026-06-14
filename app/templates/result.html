@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Review Results - UI/UX Auto Reviewer{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in delay-1">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Review Results: <span style="color: var(--accent-primary);">{{ review.design_name }}</span></h2>
+        <div style="font-size: 1.5rem; font-weight: 800; font-family: 'Outfit', sans-serif;">
+            Overall Score: <span style="color: {% if review.overall_score >= 8 %}var(--success){% elif review.overall_score >= 6 %}var(--warning){% else %}var(--danger){% endif %};">{{ review.overall_score }}/10</span>
+        </div>
+    </div>
+
+    <div class="grid-2 mb-4">
+        <div class="glass-panel delay-1">
+            <h3 class="mb-3">Original Design</h3>
+            <div style="text-align: center; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: var(--radius-sm);">
+                <img src="{{ url_for('main.uploaded_file', filename=review.image_path) }}"
+                     alt="Original Design" style="max-width: 100%; height: auto; border-radius: var(--radius-sm);">
+            </div>
+        </div>
+        
+        <div class="glass-panel delay-2">
+            <h3 class="mb-3">Highlighted Issues</h3>
+            <div style="text-align: center; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: var(--radius-sm);">
+                {% if review.highlighted_image_path %}
+                <img src="{{ url_for('main.uploaded_file', filename=review.highlighted_image_path) }}"
+                     alt="Highlighted Issues" style="max-width: 100%; height: auto; border-radius: var(--radius-sm);">
+                <div class="mt-3 d-flex justify-content-center gap-3" style="font-size: 0.875rem;">
+                    <span style="color: #ef4444;"><i class="fas fa-square"></i> Poor Spacing</span>
+                    <span style="color: #f59e0b;"><i class="fas fa-square"></i> Low Contrast</span>
+                    <span style="color: #3b82f6;"><i class="fas fa-square"></i> Misalignment</span>
+                </div>
+                {% else %}
+                <p style="color: var(--text-muted); padding: 2rem;">No significant issues detected</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="grid-2 mb-5">
+        <div class="glass-panel delay-3">
+            <h3 class="mb-4">UI Usability Scores</h3>
+            <div style="height: 300px; display: flex; justify-content: center;">
+                <canvas id="scoreChart"></canvas>
+            </div>
+        </div>
+
+        <div class="glass-panel delay-3">
+            <h3 class="mb-4">Improvement Suggestions</h3>
+            <div class="score-grid mb-4">
+                <div class="score-card">
+                    <div class="score-label">Alignment</div>
+                    <div class="score-value">{{ review.alignment_score }}</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">Contrast</div>
+                    <div class="score-value">{{ review.contrast_score }}</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">Spacing</div>
+                    <div class="score-value">{{ review.spacing_score }}</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">Consistency</div>
+                    <div class="score-value">{{ review.consistency_score }}</div>
+                </div>
+            </div>
+
+            <ul class="suggestions-list">
+                {% for suggestion in review.suggestions.split('\n') %}
+                {% if suggestion.strip() %}
+                <li><i class="fas fa-lightbulb" style="color: var(--warning); margin-right: 0.5rem;"></i> {{ suggestion }}</li>
+                {% endif %}
+                {% endfor %}
+            </ul>
+
+            <div class="mt-4 d-flex gap-2">
+                <a href="{{ url_for('review.upload') }}" class="btn btn-primary" style="flex: 1;"><i class="fas fa-upload"></i> New Upload</a>
+                <a href="{{ url_for('review.history') }}" class="btn btn-secondary" style="flex: 1;"><i class="fas fa-history"></i> History</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+const ctx = document.getElementById('scoreChart').getContext('2d');
+Chart.defaults.color = '#9ca3af';
+Chart.defaults.font.family = "'Inter', sans-serif";
+
+const scoreChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+        labels: ['Alignment', 'Contrast', 'Spacing', 'Consistency'],
+        datasets: [{
+            label: 'Score',
+            data: [{{ review.alignment_score }}, {{ review.contrast_score }}, {{ review.spacing_score }}, {{ review.consistency_score }}],
+            backgroundColor: 'rgba(99, 102, 241, 0.2)',
+            borderColor: '#6366f1',
+            pointBackgroundColor: '#a855f7',
+            pointBorderColor: '#fff',
+            pointHoverBackgroundColor: '#fff',
+            pointHoverBorderColor: '#a855f7',
+            borderWidth: 2,
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            r: {
+                angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                pointLabels: { color: '#f3f4f6', font: { size: 14 } },
+                ticks: {
+                    color: '#9ca3af',
+                    backdropColor: 'transparent',
+                    min: 0,
+                    max: 10,
+                    stepSize: 2
+                }
+            }
+        },
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

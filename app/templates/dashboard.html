@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - UI/UX Auto Reviewer{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in delay-1">
+    <h2 class="mb-4">Dashboard</h2>
+
+    <div class="grid-3 mb-5">
+        <div class="glass-panel text-center">
+            <i class="fas fa-upload fa-3x mb-3" style="color: var(--accent-primary);"></i>
+            <h3>Upload Design</h3>
+            <p style="color: var(--text-secondary);">Upload a new UI screenshot for analysis</p>
+            <a href="{{ url_for('review.upload') }}" class="btn btn-primary mt-2">Upload</a>
+        </div>
+        <div class="glass-panel text-center delay-1">
+            <i class="fas fa-history fa-3x mb-3" style="color: var(--success);"></i>
+            <h3>Review History</h3>
+            <p style="color: var(--text-secondary);">View all your previous design reviews</p>
+            <a href="{{ url_for('review.history') }}" class="btn btn-secondary mt-2">View History</a>
+        </div>
+        <div class="glass-panel text-center delay-2">
+            <i class="fas fa-chart-bar fa-3x mb-3" style="color: var(--accent-secondary);"></i>
+            <h3>Analytics</h3>
+            <p style="color: var(--text-secondary);">View your design improvement trends</p>
+            <button class="btn btn-secondary mt-2" disabled style="opacity: 0.5; cursor: not-allowed;">Coming Soon</button>
+        </div>
+    </div>
+
+    <div class="glass-panel delay-3">
+        <h3 class="mb-4">Recent Reviews</h3>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Design Name</th>
+                        <th>Overall Score</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Recent reviews will be populated here -->
+                    <tr>
+                        <td colspan="4" class="text-center" style="color: var(--text-muted); padding: 2rem;">No reviews yet. <a href="{{ url_for('review.upload') }}">Upload your first design</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

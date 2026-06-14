@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Home - UI/UX Auto Reviewer{% endblock %}
+
+{% block content %}
+<div class="text-center animate-fade-in delay-2">
+    <h1 class="mb-4" style="font-size: 3.5rem; font-weight: 800; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Elevate Your Design
+    </h1>
+    <p class="mb-5" style="font-size: 1.2rem; color: var(--text-secondary); max-width: 800px; margin-left: auto; margin-right: auto;">
+        Automate your UI/UX design reviews with intelligent analysis, scoring, and visual feedback.
+        Get instant insights on alignment, contrast, spacing, and consistency.
+    </p>
+
+    <div class="grid-3 mb-5">
+        <div class="glass-panel text-center">
+            <i class="fas fa-chart-line" style="font-size: 3rem; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+            <h3>UI Scoring System</h3>
+            <p style="color: var(--text-secondary);">Get detailed scores for alignment, contrast, spacing, and consistency with an overall usability rating.</p>
+        </div>
+        <div class="glass-panel text-center delay-1">
+            <i class="fas fa-search-plus" style="font-size: 3rem; color: var(--success); margin-bottom: 1rem;"></i>
+            <h3>Visual Highlight Review</h3>
+            <p style="color: var(--text-secondary);">See problematic areas highlighted directly on your design with color-coded markers.</p>
+        </div>
+        <div class="glass-panel text-center delay-2">
+            <i class="fas fa-history" style="font-size: 3rem; color: var(--accent-secondary); margin-bottom: 1rem;"></i>
+            <h3>History Dashboard</h3>
+            <p style="color: var(--text-secondary);">Track all your design reviews with scores, dates, and status in an organized interactive dashboard.</p>
+        </div>
+    </div>
+
+    <div class="mt-5 delay-3">
+        {% if not current_user.is_authenticated %}
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;">Get Started</a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-secondary" style="font-size: 1.2rem; padding: 1rem 2rem; margin-left: 1rem;">Login</a>
+        {% else %}
+        <a href="{{ url_for('review.upload') }}" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;">Upload Your Design</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

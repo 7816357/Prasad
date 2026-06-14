@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Review History - UI/UX Auto Reviewer{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in delay-1">
+    <h2 class="mb-4">Review History</h2>
+
+    {% if reviews %}
+    <div class="grid-3 mb-4">
+        <div class="glass-panel text-center delay-1">
+            <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent-primary);">{{ stats.total }}</div>
+            <p style="color: var(--text-secondary); text-transform: uppercase; font-size: 0.875rem; letter-spacing: 1px;">Total Reviews</p>
+        </div>
+        <div class="glass-panel text-center delay-1">
+            <div style="font-size: 2.5rem; font-weight: 800; color: var(--success);">{{ stats.average }}</div>
+            <p style="color: var(--text-secondary); text-transform: uppercase; font-size: 0.875rem; letter-spacing: 1px;">Average Score</p>
+        </div>
+        <div class="glass-panel text-center delay-1">
+            <div style="font-size: 2.5rem; font-weight: 800; color: var(--warning);">{{ stats.needs_improvement }}</div>
+            <p style="color: var(--text-secondary); text-transform: uppercase; font-size: 0.875rem; letter-spacing: 1px;">Needs Improvement</p>
+        </div>
+    </div>
+
+    <div class="glass-panel delay-2">
+        <h3 class="mb-4">Your Design Reviews</h3>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Design Name</th>
+                        <th>Overall</th>
+                        <th>Alignment</th>
+                        <th>Contrast</th>
+                        <th>Spacing</th>
+                        <th>Consistency</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for review in reviews %}
+                    <tr>
+                        <td style="font-weight: 500; color: var(--text-primary);">{{ review.design_name }}</td>
+                        <td style="color: {% if review.overall_score >= 8 %}var(--success){% elif review.overall_score >= 6 %}var(--warning){% else %}var(--danger){% endif %}; font-weight: 800;">
+                            {{ review.overall_score }}/10
+                        </td>
+                        <td>{{ review.alignment_score }}</td>
+                        <td>{{ review.contrast_score }}</td>
+                        <td>{{ review.spacing_score }}</td>
+                        <td>{{ review.consistency_score }}</td>
+                        <td style="color: var(--text-secondary);">{{ review.timestamp.strftime('%d %b %Y') }}</td>
+                        <td>
+                            {% if review.overall_score >= 8 %}
+                                <span style="background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; text-transform: uppercase; font-weight: 600;">Good</span>
+                            {% elif review.overall_score >= 6 %}
+                                <span style="background: rgba(245, 158, 11, 0.2); color: var(--warning); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; text-transform: uppercase; font-weight: 600;">Improve</span>
+                            {% else %}
+                                <span style="background: rgba(239, 68, 68, 0.2); color: var(--danger); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; text-transform: uppercase; font-weight: 600;">Needs Work</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('review.result', review_id=review.id) }}" class="btn btn-secondary" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="glass-panel text-center delay-2" style="padding: 4rem 2rem;">
+        <i class="fas fa-history fa-4x mb-4" style="color: var(--glass-border-highlight);"></i>
+        <h3 class="mb-3">No Reviews Yet</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Upload your first design to get started with automated UI/UX reviews.</p>
+        <a href="{{ url_for('review.upload') }}" class="btn btn-primary">Upload Design</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
